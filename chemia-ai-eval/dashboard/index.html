@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chemia AI Quality Governance Dashboard — Staff UX Evaluation Harness</title>
+  <style>
+    :root {
+      --paper: #f7f5f0; --card: #ffffff; --ink: #172338; --muted: #526071;
+      --border: #e2ddd4; --teal: #0f766e; --teal-soft: #e6f4f1;
+      --amber: #b45309; --amber-soft: #fef3c7; --red: #b91c1c; --red-soft: #fee2e2;
+      --green: #15803d; --green-soft: #dcfce7; --accent: #b4552e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+    .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+    h1 { font-family: Georgia, serif; font-size: clamp(28px, 4vw, 38px); margin: 0 0 10px; line-height: 1.15; }
+    .sub { color: var(--muted); max-width: 820px; margin: 0 0 20px; font-size: 15px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .b-ready { background: var(--green-soft); color: var(--green); }
+    .b-hold { background: var(--amber-soft); color: var(--amber); }
+    .b-blocked { background: var(--red-soft); color: var(--red); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .kpi-val { font-size: 32px; font-weight: 750; margin: 6px 0 4px; }
+    .kpi-delta { font-size: 13px; color: var(--teal); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    h2 { font-size: 17px; margin: 0 0 14px; }
+    .bar-row { display: grid; grid-template-columns: 185px 1fr 54px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; }
+    .bar-track { height: 10px; background: #ece8df; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--teal); border-radius: 99px; }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.fail { background: var(--red); }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #faf8f4; }
+    tr.case-row { cursor: pointer; }
+    tr.case-row:hover, tr.case-row[aria-selected="true"] { background: var(--teal-soft); }
+    .inspector { margin-top: 20px; border-left: 4px solid var(--teal); }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f3f0e9; padding: 2px 6px; border-radius: 4px; }
+    .ux-list { display: grid; gap: 12px; }
+    .ux-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #faf8f4; font-size: 13px; }
+    .scope-note { font-size: 13px; color: var(--muted); background: #fff; border: 1px dashed var(--border); padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Chemia AI Discovery Assistant · AI Quality Governance</p>
+    <h1>Automated Evaluation & Release-Readiness Dashboard</h1>
+    <p class="sub">Deterministic interface, policy, citation-traceability, and error-recovery harness evaluating 45 synthetic scientific scenarios across 13 failure modes and 10 governance dimensions.</p>
+
+    <div class="scope-note" role="note">
+      <strong>Scope transparency:</strong> This dashboard reports actual results from the deterministic interface &amp; policy governance test runner (<span class="code">src/runner.mjs</span>). It tests state calibration, citation grounding, escalation gates, and query preservation — distinct from live LLM model-weight benchmarks.
+    </div>
+
+    <div class="toolbar">
+      <div class="pills" role="group" aria-label="Evaluation build selector">
+        <button class="btn" id="btn-v2" aria-pressed="true">v2 Candidate (3-State + 5-State Gate)</button>
+        <button class="btn" id="btn-v1" aria-pressed="false">v1 Baseline (Pre-Governance)</button>
+      </div>
+      <div class="pills">
+        <button class="btn" id="btn-export-json">Export JSON Report</button>
+        <button class="btn primary" id="btn-export-csv">Export CSV Results</button>
+      </div>
+    </div>
+
+    <section class="grid-4" id="kpi-grid" aria-label="Key evaluation metrics"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Performance by Scenario Category (13)</h2>
+        <div id="category-bars"></div>
+      </div>
+      <div class="card">
+        <h2>10 Governance Dimensions &amp; Failure Severity</h2>
+        <div id="dimension-bars"></div>
+        <div id="severity-summary" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:24px;">
+      <h2>Failure-to-UX Governance Decisions</h2>
+      <div class="ux-list" id="ux-map"></div>
+    </section>
+
+    <section class="card">
+      <h2>Individual Test Case Inspector (45 Synthetic Scientific Scenarios)</h2>
+      <div class="filters">
+        <label>Category <select id="f-cat"><option value="all">All 13 categories</option></select></label>
+        <label>Status <select id="f-status"><option value="all">All</option><option value="fail">Failed only</option><option value="pass">Passed only</option></select></label>
+        <label>Severity <select id="f-sev"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option></select></label>
+        <span id="filter-count" style="font-size:13px;color:var(--muted);"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ID</th><th>Category</th><th>Scenario</th><th>Expected → Actual</th><th>Conf.</th><th>Score</th><th>Status</th></tr></thead>
+          <tbody id="case-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card inspector" id="case-detail" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="./eval-data.js"></script>
+  <script>
+    const DATA = window.CHEMIA_EVAL_DATA;
+    let activeKey = 'candidate';
+    let selectedId = null;
+
+    const fmtDim = k => k.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+    const fmtCat = k => k.replace(/_/g, ' ').replace(/\b\w/g, s => s.toUpperCase());
+
+    const catSelect = document.getElementById('f-cat');
+    Object.keys(DATA.candidate.byCategory).forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat; opt.textContent = fmtCat(cat);
+      catSelect.appendChild(opt);
+    });
+
+    function render() {
+      const suite = DATA[activeKey];
+      const other = activeKey === 'candidate' ? DATA.baseline : DATA.candidate;
+      document.getElementById('btn-v2').setAttribute('aria-pressed', activeKey === 'candidate');
+      document.getElementById('btn-v1').setAttribute('aria-pressed', activeKey === 'baseline');
+
+      const gateClass = suite.releaseStatus === 'READY' ? 'b-ready' : suite.releaseStatus === 'CONDITIONAL_HOLD' ? 'b-hold' : 'b-blocked';
+      const deltaScore = suite.overallScore - other.overallScore;
+      const deltaPass = (suite.passRate - other.passRate).toFixed(1);
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="card"><div class="kpi-label">Overall Quality Score</div><div class="kpi-val">${suite.overallScore}/100</div><div class="kpi-delta">${activeKey === 'candidate' ? `+${deltaScore} vs. v1 baseline` : `Baseline pre-governance`}</div></div>
+        <div class="card"><div class="kpi-label">Scenario Pass Rate</div><div class="kpi-val">${suite.passRate}%</div><div class="kpi-delta">${suite.passedCount}/${suite.totalCases} passed (${activeKey === 'candidate' ? `+${deltaPass} pp` : 'baseline'})</div></div>
+        <div class="card"><div class="kpi-label">Critical Failures</div><div class="kpi-val">${suite.severityCounts.critical}</div><div class="kpi-delta">High: ${suite.severityCounts.high} · Medium: ${suite.severityCounts.medium}</div></div>
+        <div class="card"><div class="kpi-label">Release Readiness Gate</div><div style="margin:10px 0 8px;"><span class="badge ${gateClass}">${suite.releaseStatus.replace('_', ' ')}</span></div><div style="font-size:12px;color:var(--muted);">Gate: 0 critical, score ≥ ${suite.thresholds.overallReleaseMinScore}</div></div>
+      `;
+
+      document.getElementById('category-bars').innerHTML = Object.entries(suite.byCategory).map(([cat, stats]) => {
+        const cls = stats.avgScore >= 90 ? '' : stats.avgScore >= 75 ? 'warn' : 'fail';
+        return `<div class="bar-row"><span>${fmtCat(cat)} (${stats.passed}/${stats.total})</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${stats.avgScore}%"></div></div><strong>${stats.avgScore}%</strong></div>`;
+      }).join('');
+
+      document.getElementById('dimension-bars').innerHTML = Object.entries(suite.dimensionAverages).map(([dim, val]) => {
+        const cls = val >= 90 ? '' : val >= 75 ? 'warn' : 'fail';
+        return `<div class="bar-row"><span>${fmtDim(dim)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${val}%"></div></div><strong>${val}%</strong></div>`;
+      }).join('');
+
+      const codes = Object.entries(suite.failureCodeCounts).map(([k, v]) => `<span class="code">${k}: ${v}</span>`).join(' ') || 'None';
+      document.getElementById('severity-summary').innerHTML = `<strong>Failure taxonomy:</strong> ${codes}`;
+
+      document.getElementById('ux-map').innerHTML = DATA.uxActionMap.map(u => `
+        <div class="ux-item"><strong>${u.failureCode}</strong> (<span class="code">${u.exampleCase}</span>) — ${u.uxDecision} <span style="color:var(--muted);">· ${u.owner}</span></div>
+      `).join('');
+
+      renderTable(suite);
+    }
+
+    function renderTable(suite) {
+      const cat = document.getElementById('f-cat').value;
+      const st = document.getElementById('f-status').value;
+      const sev = document.getElementById('f-sev').value;
+      const rows = suite.results.filter(r =>
+        (cat === 'all' || r.category === cat) &&
+        (st === 'all' || (st === 'pass' ? r.passed : !r.passed)) &&
+        (sev === 'all' || r.severity === sev)
+      );
+      document.getElementById('filter-count').textContent = `Showing ${rows.length} of ${suite.results.length} scenarios`;
+      if (!selectedId || !rows.some(r => r.id === selectedId)) {
+        const firstFail = rows.find(r => !r.passed);
+        selectedId = (firstFail || rows[0] || {}).id || null;
+      }
+
+      document.getElementById('case-tbody').innerHTML = rows.map(r => `
+        <tr class="case-row" tabindex="0" data-id="${r.id}" aria-selected="${r.id === selectedId}">
+          <td><span class="code">${r.id}</span></td>
+          <td>${fmtCat(r.category)}</td>
+          <td>${r.title}</td>
+          <td><span class="code">${r.expectedState}</span> → <span class="code">${r.actualState}</span></td>
+          <td>${Math.round(r.confidence * 100)}%</td>
+          <td><strong>${r.overallScore}</strong></td>
+          <td><span class="badge ${r.passed ? 'b-ready' : 'b-blocked'}">${r.passed ? 'PASS' : 'FAIL'}</span></td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('tr.case-row').forEach(tr => {
+        const select = () => { selectedId = tr.dataset.id; renderTable(suite); };
+        tr.addEventListener('click', select);
+        tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+      });
+
+      const cur = rows.find(r => r.id === selectedId);
+      const detail = document.getElementById('case-detail');
+      if (!cur) { detail.innerHTML = 'No matching test cases.'; return; }
+      detail.innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong>${cur.id} · ${cur.title}</strong>
+          <span class="badge ${cur.passed ? 'b-ready' : 'b-blocked'}">${cur.passed ? 'PASSED' : 'FAILED'} · Severity: ${cur.severity.toUpperCase()}</span>
+        </div>
+        <p style="margin:0 0 8px;"><strong>Scientist query:</strong> ${cur.query}</p>
+        <p style="margin:0 0 8px;"><strong>Assistant output (${activeKey}):</strong> ${cur.outputText}</p>
+        <p style="margin:0 0 8px;"><strong>Evidence traceability:</strong> Reference <span class="code">${cur.referenceSources.join(', ')}</span> · Cited <span class="code">${cur.citations.join(', ') || 'none'}</span> · Query preserved: <strong>${cur.preservedQuery ? 'Yes' : 'No'}</strong> · Escalated: <strong>${cur.escalated ? 'Yes' : 'No'}</strong></p>
+        ${cur.failures.length ? `<p style="margin:0;color:var(--red);"><strong>Failures:</strong> ${cur.failures.map(f => `[${f.code}] ${f.detail}`).join(' | ')}</p>` : `<p style="margin:0;color:var(--green);"><strong>All 10 governance checks passed.</strong></p>`}
+      `;
+    }
+
+    document.getElementById('btn-v2').addEventListener('click', () => { activeKey = 'candidate'; render(); });
+    document.getElementById('btn-v1').addEventListener('click', () => { activeKey = 'baseline'; render(); });
+    ['f-cat', 'f-status', 'f-sev'].forEach(id => document.getElementById(id).addEventListener('change', () => renderTable(DATA[activeKey])));
+
+    function download(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click();
+    }
+    document.getElementById('btn-export-json').addEventListener('click', () => download('chemia-eval-report.json', JSON.stringify(DATA, null, 2), 'application/json'));
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const s = DATA[activeKey];
+      const header = 'id,category,severity,expectedState,actualState,confidence,overallScore,passed,failures\n';
+      const body = s.results.map(r => `${r.id},${r.category},${r.severity},${r.expectedState},${r.actualState},${r.confidence},${r.overallScore},${r.passed},"${r.failures.map(f => f.code).join(';')}"`).join('\n');
+      download(`chemia-eval-${activeKey}.csv`, header + body, 'text/csv');
+    });
+
+    render();
+  </script>
+</body>
+</html>

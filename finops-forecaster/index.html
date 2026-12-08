@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Cloud FinOps Forecaster — Accessible UX Engineering Prototype</title>
+  <style>
+    :root {
+      --paper: #f7f5f0; --card: #ffffff; --ink: #172338; --muted: #526071;
+      --border: #e2ddd4; --accent: #b4552e; --teal: #0f766e; --teal-soft: #e6f4f1;
+      --amber: #b45309; --amber-soft: #fef3c7; --red: #b91c1c; --red-soft: #fee2e2;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+    h1 { font-family: Georgia, serif; font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; line-height: 1.15; }
+    .sub { color: var(--muted); max-width: 780px; margin: 0 0 20px; font-size: 15px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; }
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 28px; font-weight: 750; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: var(--teal-soft); color: var(--teal); }
+    .b-warn { background: var(--amber-soft); color: var(--amber); }
+    .b-err { background: var(--red-soft); color: var(--red); }
+    .chart-shell { position: relative; margin-bottom: 18px; }
+    .chart-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+    svg#chart { width: 100%; height: auto; display: block; touch-action: pan-y; }
+    .tooltip-bar { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #faf8f4; border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .state-box { text-align: center; padding: 48px 20px; border: 1px dashed var(--border); border-radius: 12px; background: #faf8f4; }
+    .skeleton { height: 220px; border-radius: 12px; background: linear-gradient(90deg, #ece8df 25%, #f5f2eb 50%, #ece8df 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Hands-On UX Engineering · Interactive Cloud FinOps Forecaster</p>
+    <h1>Actual vs. Forecasted Spend with Confidence Intervals</h1>
+    <p class="sub">Hover, touch-scrub, or focus the chart and use <strong>Left / Right / Home / End</strong> arrow keys to inspect daily spend, widening uncertainty bounds, shared infrastructure ownership, and anomaly escalation.</p>
+
+    <section class="controls" aria-label="Forecast controls">
+      <div class="ctrl-group" role="group" aria-label="Date range">
+        <strong>Range:</strong>
+        <button class="btn" data-range="30" aria-pressed="true">30d</button>
+        <button class="btn" data-range="60" aria-pressed="false">60d</button>
+        <button class="btn" data-range="90" aria-pressed="false">90d</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Confidence interval">
+        <strong>Interval:</strong>
+        <button class="btn" data-ci="95" aria-pressed="true">95% CI</button>
+        <button class="btn" data-ci="80" aria-pressed="false">80% CI</button>
+      </div>
+      <div class="ctrl-group">
+        <label for="budget-slider"><strong>Budget cap:</strong> <span id="budget-val">$115,000</span></label>
+        <input id="budget-slider" type="range" min="80000" max="360000" step="5000" value="115000" />
+      </div>
+      <div class="ctrl-group" role="group" aria-label="UI state preview">
+        <strong>State:</strong>
+        <button class="btn" data-ui="live" aria-pressed="true">Live</button>
+        <button class="btn" data-ui="loading" aria-pressed="false">Loading</button>
+        <button class="btn" data-ui="empty" aria-pressed="false">Empty</button>
+        <button class="btn" data-ui="error" aria-pressed="false">Error</button>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpi-row" aria-label="Forecast summary metrics"></section>
+
+    <section class="card chart-shell">
+      <div class="chart-header">
+        <div>
+          <h2 style="margin:0;font-size:17px;">Cumulative Spend Trajectory &amp; Uncertainty Cone</h2>
+          <div style="font-size:12px;color:var(--muted);">Keyboard focusable chart · Arrow keys step day-by-day · Hover or touch-drag to inspect</div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><span class="sw" style="background:#172338;"></span>Actual</span>
+          <span><span class="sw" style="background:#0f766e;"></span>Forecast</span>
+          <span><span class="sw" style="background:#99d5cf;"></span>Confidence band</span>
+          <span><span class="sw" style="background:#b4552e;"></span>Budget cap</span>
+          <span><span class="sw" style="background:#b91c1c;border-radius:99px;"></span>Anomaly</span>
+        </div>
+      </div>
+
+      <div id="chart-container"></div>
+      <div class="tooltip-bar" id="point-readout"></div>
+      <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Cost Breakdown &amp; Shared Infrastructure Ownership</h2>
+        <table>
+          <thead><tr><th>Service</th><th>Owner</th><th>Type</th><th>Selected Day</th></tr></thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Resource-Level Inspection &amp; Dispute Routing</h2>
+        <div id="resource-panel" style="font-size:13px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { generateSeries, clampIndex } from './src/forecaster-model.mjs';
+
+    const state = { rangeDays: 30, ciLevel: 95, budgetLimit: 115000, uiState: 'live', activeIdx: 17, disputeLogged: false };
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    function render() {
+      const data = generateSeries({ rangeDays: state.rangeDays, ciLevel: state.ciLevel, budgetLimit: state.budgetLimit });
+      state.activeIdx = clampIndex(state.activeIdx, data.points.length);
+      const pt = data.points[state.activeIdx];
+
+      document.getElementById('budget-val').textContent = fmt(state.budgetLimit);
+      document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.range) === state.rangeDays));
+      document.querySelectorAll('[data-ci]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.ci) === state.ciLevel));
+      document.querySelectorAll('[data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === state.uiState));
+
+      const over = data.varianceVsBudget > 0;
+      document.getElementById('kpi-row').innerHTML = `
+        <div class="card"><div class="kpi-label">Actual Spend (Days 1–${data.actualDays})</div><div class="kpi-val">${fmt(data.actualTotal)}</div><div class="kpi-sub">Shared infra: ${data.sharedInfraPct}% allocated</div></div>
+        <div class="card"><div class="kpi-label">Projected ${data.rangeDays}d Total</div><div class="kpi-val">${fmt(data.projectedTotal)}</div><div class="kpi-sub">${data.ciLevel}% CI: ${fmt(data.projectedLow)} – ${fmt(data.projectedHigh)}</div></div>
+        <div class="card"><div class="kpi-label">Budget Variance</div><div class="kpi-val" style="color:${over ? 'var(--red)' : 'var(--teal)'}">${over ? '+' : ''}${fmt(data.varianceVsBudget)}</div><div class="kpi-sub">${data.breachDay ? `Projected breach on Day ${data.breachDay}` : 'Within budget guardrail'}</div></div>
+        <div class="card"><div class="kpi-label">Active Anomalies</div><div class="kpi-val">${data.anomalyCount}</div><div class="kpi-sub"><span class="badge ${data.anomalyCount ? 'b-err' : 'b-ok'}">${data.anomalyCount ? 'Action required' : 'Normal'}</span></div></div>
+      `;
+
+      const container = document.getElementById('chart-container');
+      if (state.uiState === 'loading') {
+        container.innerHTML = `<div class="skeleton" role="status" aria-label="Loading forecast telemetry"></div>`;
+        document.getElementById('point-readout').textContent = 'Loading cloud billing feed and model intervals…';
+        return;
+      }
+      if (state.uiState === 'empty') {
+        container.innerHTML = `<div class="state-box"><strong>No cost centers match the current filter</strong><p style="color:var(--muted);margin:6px 0 12px;">Assign owner tags or clear scope filters to inspect cloud spend forecasts.</p><button class="btn" id="reset-live">Return to live workspace</button></div>`;
+        document.getElementById('reset-live').addEventListener('click', () => { state.uiState = 'live'; render(); });
+        document.getElementById('point-readout').textContent = 'No data points available in empty state.';
+        return;
+      }
+      if (state.uiState === 'error') {
+        container.innerHTML = `<div class="state-box" role="alert"><strong style="color:var(--red);">Billing telemetry feed temporarily unavailable (503)</strong><p style="color:var(--muted);margin:6px 0 12px;">Your selected date range (${state.rangeDays}d) and budget cap (${fmt(state.budgetLimit)}) are preserved.</p><button class="btn" id="retry-feed">Retry billing feed</button></div>`;
+        document.getElementById('retry-feed').addEventListener('click', () => { state.uiState = 'live'; render(); });
+        document.getElementById('point-readout').textContent = 'Feed unavailable — filter settings preserved for retry.';
+        return;
+      }
+
+      const W = 960, H = 310, padL = 74, padR = 26, padT = 20, padB = 36;
+      const maxVal = Math.max(data.projectedHigh, state.budgetLimit) * 1.08;
+      const xAt = i => padL + (i / (data.points.length - 1)) * (W - padL - padR);
+      const yAt = v => H - padB - (v / maxVal) * (H - padT - padB);
+
+      const actualPts = data.points.filter(p => p.type === 'actual');
+      const forecastPts = data.points.slice(data.actualDays - 1);
+      const linePath = arr => arr.map((p, k) => `${k === 0 ? 'M' : 'L'}${xAt(p.day - 1).toFixed(1)},${yAt(p.cumulative).toFixed(1)}`).join(' ');
+      const bandTop = forecastPts.map(p => `${xAt(p.day - 1).toFixed(1)},${yAt(p.cumulativeHigh).toFixed(1)}`).join(' ');
+      const bandBot = [...forecastPts].reverse().map(p => `${xAt(p.day - 1).toFixed(1)},${yAt(p.cumulativeLow).toFixed(1)}`).join(' ');
+      const budgetY = yAt(state.budgetLimit);
+      const todayX = xAt(data.actualDays - 1);
+      const activeX = xAt(state.activeIdx);
+      const activeY = yAt(pt.cumulative);
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const v = maxVal * f; const y = yAt(v);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e6e1d8" stroke-width="1" />
+                <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#526071">${fmt(v)}</text>`;
+      }).join('');
+
+      const anomalies = data.points.filter(p => p.isAnomaly).map(p =>
+        `<circle cx="${xAt(p.day - 1).toFixed(1)}" cy="${yAt(p.cumulative).toFixed(1)}" r="6" fill="#b91c1c" stroke="#fff" stroke-width="2" />`
+      ).join('');
+
+      container.innerHTML = `
+        <svg id="chart" viewBox="0 0 ${W} ${H}" role="application" tabindex="0"
+          aria-label="Cumulative cloud spend chart over ${data.rangeDays} days. Use Left and Right arrow keys to inspect each day."
+          aria-roledescription="interactive forecast chart">
+          ${gridLines}
+          <polygon points="${bandTop} ${bandBot}" fill="#0f766e" fill-opacity="0.16" />
+          <line x1="${todayX.toFixed(1)}" y1="${padT}" x2="${todayX.toFixed(1)}" y2="${H - padB}" stroke="#172338" stroke-dasharray="4 4" stroke-opacity="0.45" />
+          <rect x="${(todayX - 24).toFixed(1)}" y="${padT - 2}" width="48" height="18" rx="4" fill="#172338" />
+          <text x="${todayX.toFixed(1)}" y="${padT + 11}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">TODAY</text>
+          <line x1="${padL}" y1="${budgetY.toFixed(1)}" x2="${W - padR}" y2="${budgetY.toFixed(1)}" stroke="#b4552e" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="${W - padR - 4}" y="${(budgetY - 6).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#b4552e">Budget cap ${fmt(state.budgetLimit)}</text>
+          <path d="${linePath(actualPts)}" fill="none" stroke="#172338" stroke-width="3" />
+          <path d="${linePath(forecastPts)}" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4" />
+          ${anomalies}
+          <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${H - padB}" stroke="#0f766e" stroke-width="1.5" />
+          <circle cx="${activeX.toFixed(1)}" cy="${activeY.toFixed(1)}" r="7" fill="${pt.isAnomaly ? '#b91c1c' : '#0f766e'}" stroke="#fff" stroke-width="2.5" />
+          <text x="${padL}" y="${H - 10}" font-size="11" fill="#526071">Day 1</text>
+          <text x="${todayX.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#526071">Day ${data.actualDays}</text>
+          <text x="${W - padR}" y="${H - 10}" text-anchor="end" font-size="11" fill="#526071">Day ${data.rangeDays}</text>
+        </svg>
+      `;
+
+      const svg = document.getElementById('chart');
+      const pickFromClientX = clientX => {
+        const rect = svg.getBoundingClientRect();
+        const rel = ((clientX - rect.left) / rect.width) * W;
+        const frac = (rel - padL) / (W - padL - padR);
+        const idx = clampIndex(Math.round(frac * (data.points.length - 1)), data.points.length);
+        if (idx !== state.activeIdx) { state.activeIdx = idx; render(); }
+      };
+      svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons === 1) pickFromClientX(e.clientX); });
+      svg.addEventListener('pointerdown', e => pickFromClientX(e.clientX));
+      svg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); state.activeIdx = clampIndex(state.activeIdx + 1, data.points.length); render(); document.getElementById('chart').focus(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); state.activeIdx = clampIndex(state.activeIdx - 1, data.points.length); render(); document.getElementById('chart').focus(); }
+        if (e.key === 'Home') { e.preventDefault(); state.activeIdx = 0; render(); document.getElementById('chart').focus(); }
+        if (e.key === 'End') { e.preventDefault(); state.activeIdx = data.points.length - 1; render(); document.getElementById('chart').focus(); }
+      });
+
+      const ciNote = pt.type === 'forecast' ? ` · ${data.ciLevel}% CI: ${fmt(pt.cumulativeLow)}–${fmt(pt.cumulativeHigh)}` : ' · Verified actuals';
+      document.getElementById('point-readout').innerHTML = `
+        <div><strong>${pt.label} (${pt.type === 'actual' ? 'Actual' : 'Forecast'})</strong> · Daily: <strong>${fmt(pt.dailySpend)}</strong> · Cumulative: <strong>${fmt(pt.cumulative)}</strong>${ciNote}</div>
+        <div>${pt.isAnomaly ? `<span class="badge b-err">Anomaly detected</span>` : `<span class="badge b-ok">Normal trajectory</span>`}</div>
+      `;
+      document.getElementById('sr-announcer').textContent = `${pt.label}, ${pt.type}, daily spend ${fmt(pt.dailySpend)}, cumulative ${fmt(pt.cumulative)}${pt.isAnomaly ? ', anomaly detected' : ''}.`;
+
+      document.getElementById('breakdown-body').innerHTML = pt.breakdown.map(b => `
+        <tr>
+          <td><strong>${b.name}</strong><div style="font-size:11px;color:var(--muted);">${b.resources.join(' · ')}</div></td>
+          <td>${b.owner}</td>
+          <td><span class="badge ${b.shared ? 'b-warn' : 'b-ok'}">${b.shared ? 'Shared infra' : 'Direct'}</span></td>
+          <td><strong>${fmt(b.dailyCost)}</strong></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('resource-panel').innerHTML = pt.isAnomaly ? `
+        <div style="padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);margin-bottom:12px;">
+          <strong>Root-cause driver (${pt.label}):</strong> ${pt.anomalyReason}
+        </div>
+        <p style="margin:0 0 10px;"><strong>Escalation &amp; accountability:</strong> ${pt.ownerAction}. Finance can initiate a pre-approved cap review without requiring production deploy access.</p>
+        <button class="btn" id="btn-dispute">${state.disputeLogged ? 'Dispute & cap review routed ✓' : 'Route cap review to Search AI Eng + Finance'}</button>
+      ` : `
+        <p style="margin:0 0 10px;"><strong>${pt.label} status:</strong> All 4 cost centers operating within expected guardrails. Shared Kubernetes &amp; observability overhead (${data.sharedInfraPct}%) is split transparently from direct workload spend.</p>
+        <p style="margin:0;color:var(--muted);">Tip: Jump to <strong>Day 18</strong> (red anomaly marker) via click or arrow keys to inspect root-cause attribution and dispute escalation.</p>
+      `;
+
+      const disputeBtn = document.getElementById('btn-dispute');
+      if (disputeBtn) disputeBtn.addEventListener('click', () => { state.disputeLogged = true; render(); });
+    }
+
+    document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => {
+      state.rangeDays = Number(b.dataset.range);
+      state.budgetLimit = Math.round(state.rangeDays * 3833 / 5000) * 5000;
+      document.getElementById('budget-slider').value = state.budgetLimit;
+      render();
+    }));
+    document.querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', () => { state.ciLevel = Number(b.dataset.ci); render(); }));
+    document.querySelectorAll('[data-ui]').forEach(b => b.addEventListener('click', () => { state.uiState = b.dataset.ui; render(); }));
+    document.getElementById('budget-slider').addEventListener('input', e => { state.budgetLimit = Number(e.target.value); render(); });
+
+    render();
+  </script>
+</body>
+</html>
