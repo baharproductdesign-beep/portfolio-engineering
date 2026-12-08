@@ -97,7 +97,7 @@
       </div>
 
       <div id="chart-container"></div>
-      <div class="tooltip-bar" id="point-readout"></div>
+      <div class="tooltip-bar" id="point-readout" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
 
@@ -120,7 +120,7 @@
     import { generateSeries, clampIndex } from './src/forecaster-model.mjs';
 
     const state = { rangeDays: 30, ciLevel: 95, budgetLimit: 115000, uiState: 'live', activeIdx: 17, disputeLogged: false };
-    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+    const fmt = n => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
 
     function render() {
       const data = generateSeries({ rangeDays: state.rangeDays, ciLevel: state.ciLevel, budgetLimit: state.budgetLimit });
