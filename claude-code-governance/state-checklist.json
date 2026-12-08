@@ -1,0 +1,18 @@
+{
+  "workflow": "Design-to-Code 5-State Quality Gate",
+  "owner": "Staff UX Designer / UX Engineer",
+  "gatePosition": "Before Engineering Code Review",
+  "requiredStates": [
+    { "id": "strong_match", "label": "Strong match", "primaryCta": "Check the evidence", "requiresEvidenceLinks": true, "nonColorCue": "badge + icon" },
+    { "id": "weak_match", "label": "Weak match", "primaryCta": "Check the evidence", "requiresUncertaintyReason": true, "nonColorCue": "amber badge + warning text" },
+    { "id": "no_match", "label": "No matching evidence found.", "primaryCta": "Broaden search", "distinguishesFromFailure": true, "preservesQuery": true },
+    { "id": "error_recovery", "label": "Search unavailable", "primaryCta": "Retry search", "preservesQuery": true, "preservesFocusOnRetry": true },
+    { "id": "loading_skeleton", "label": "Loading", "ariaRole": "status", "respectsReducedMotion": true }
+  ],
+  "accessibilityChecks": [
+    "WCAG AA contrast (>= 4.5:1 body, >= 3:1 UI controls)",
+    "Keyboard operable tabs and buttons with visible :focus-visible rings",
+    "ARIA live-region status announcements for state transitions",
+    "No color-only status communication"
+  ]
+}
