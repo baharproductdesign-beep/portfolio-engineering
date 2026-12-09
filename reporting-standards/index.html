@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reporting Standards &amp; Multi-Brand Design System Playground</title>
+  <link rel="stylesheet" href="../motion-tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--pea-bg); color: var(--pea-ink); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 64px; }
+    .back { display: inline-block; margin-bottom: 16px; color: var(--pea-accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pea-accent); }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 2.5rem); letter-spacing: -0.02em; margin: 8px 0 10px; line-height: 1.15; }
+    .lead { max-width: 72ch; color: var(--pea-ink-2); margin: 0 0 24px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .btn { border: 1px solid var(--pea-rule); background: var(--pea-paper); color: var(--pea-ink); padding: 8px 14px; border-radius: 9px; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+    .btn[aria-pressed="true"] { background: var(--pea-ink); color: #fff; border-color: var(--pea-ink); }
+    .btn:focus-visible { outline: 2px solid var(--pea-accent); outline-offset: 2px; }
+    .panel { padding: 24px; margin-bottom: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    .meta-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    @media (max-width: 640px) { .meta-row { grid-template-columns: 1fr; } }
+    .stat { background: #faf8f4; border: 1px solid var(--pea-rule); border-radius: 10px; padding: 14px; }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--pea-accent); }
+    .stat span { font-size: 0.82rem; color: var(--pea-ink-2); }
+    .brand-preview { padding: 20px; border-radius: 12px; border: 1px solid var(--pea-rule); transition: background-color 220ms ease, border-color 220ms ease; }
+    .brand-cta { display: inline-block; padding: 10px 18px; border-radius: var(--b-radius, 8px); background: var(--b-primary, #1f5c4d); color: #fff; font-weight: 600; border: 0; cursor: pointer; }
+    .note { font-size: 0.85rem; color: var(--pea-ink-2); margin-top: 12px; }
+    svg.viz { width: 100%; height: auto; display: block; background: #faf8f4; border: 1px solid var(--pea-rule); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../index.html">← Back to Portfolio Engineering</a>
+    <div class="eyebrow">Reconstructed Interactive Playground · Systems &amp; Governance</div>
+    <h1>Meta 5-Pattern Reporting Standards &amp; Tillster Multi-Brand Tokens</h1>
+    <p class="lead">Interactive code demonstration illustrating the five cross-product reporting patterns (Story 01 &amp; 03) and the three-layer Foundation → Semantic → Brand token architecture (Story 11). All datasets below are simulated for portfolio walkthroughs.</p>
+
+    <section class="pea-card panel" aria-labelledby="h-meta">
+      <div class="eyebrow">Story 01 &amp; 03 · Cross-Org Data-Viz Grammar</div>
+      <h2 id="h-meta" style="margin:6px 0 14px;">Five Standardized Reporting Patterns</h2>
+      <div class="tabs" role="group" aria-label="Reporting pattern selector">
+        <button class="btn" data-pat="monitor" aria-pressed="true">1. Monitor</button>
+        <button class="btn" data-pat="benchmark" aria-pressed="false">2. Benchmarking</button>
+        <button class="btn" data-pat="breakdown" aria-pressed="false">3. Breakdown</button>
+        <button class="btn" data-pat="predictive" aria-pressed="false">4. Predictive (95% CI)</button>
+        <button class="btn" data-pat="axisbreak" aria-pressed="false">5. Axis Break</button>
+      </div>
+      <div id="pattern-stage" class="grid-2" aria-live="polite"></div>
+      <div class="meta-row" aria-label="Adoption methodology summary">
+        <div class="stat"><strong>5 Teams</strong><span>Meta Business Suite &amp; Ads Reporting org supported</span></div>
+        <div class="stat"><strong>29 / ~87</strong><span>Unique designers adopted (~33% rough ratio vs. total org)</span></div>
+        <div class="stat"><strong>381 Notes</strong><span>H2 2024 workshop crits shaping wavy break &amp; exact-value rules</span></div>
+      </div>
+    </section>
+
+    <section class="pea-card panel" aria-labelledby="h-txp">
+      <div class="eyebrow">Story 11 · Foundation → Semantic → Brand Layer</div>
+      <h2 id="h-txp" style="margin:6px 0 14px;">Multi-Brand Token Switcher (5-Brand Architecture Demo)</h2>
+      <div class="tabs" role="group" aria-label="Brand theme selector">
+        <button class="btn" data-brand="applebees" aria-pressed="true">Applebee’s</button>
+        <button class="btn" data-brand="portos" aria-pressed="false">Porto’s Bakery</button>
+        <button class="btn" data-brand="partner3" aria-pressed="false">Partner Brand C</button>
+      </div>
+      <div id="brand-stage" class="brand-preview" aria-live="polite"></div>
+      <p class="note">Shared semantic layout, spacing, and accessibility states stay locked across all 5 brands; only brand-layer tokens (color, radius, surface tint) swap.</p>
+    </section>
+  </main>
+
+  <script>
+    const PATTERNS = {
+      monitor: {
+        title: 'Monitoring — Detect Trends & Anomalies Over Time',
+        use: 'Track time-series metrics against a baseline threshold with clear anomaly markers.',
+        avoid: 'Dual y-axes with unrelated scales that hide true inflection points.',
+        svg: `<svg class="viz" viewBox="0 0 420 180" role="img" aria-label="Monitoring time series with anomaly dot"><line x1="30" y1="145" x2="395" y2="145" stroke="#d5cfc3"/><line x1="30" y1="75" x2="395" y2="75" stroke="#1f5c4d" stroke-dasharray="4 4"/><text x="392" y="69" text-anchor="end" font-size="10" fill="#1f5c4d">Target baseline</text><polyline fill="none" stroke="#17171a" stroke-width="2.5" points="35,120 95,112 155,105 215,92 275,45 335,88 390,82"/><circle cx="275" cy="45" r="6" fill="#b91c1c" stroke="#fff" stroke-width="2"/><text x="275" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Anomaly (+42%)</text></svg>`
+      },
+      benchmark: {
+        title: 'Benchmarking — Compare Against Peer Reference Tiers',
+        use: 'Standardize Top 25% / Median / Bottom 25% labels so advertisers interpret peer standing accurately.',
+        avoid: 'Unlabeled averages without explaining the comparison peer cohort.',
+        svg: `<svg class="viz" viewBox="0 0 420 180" role="img" aria-label="Benchmarking percentile bars"><rect x="40" y="34" width="320" height="22" rx="4" fill="#e4dfd5"/><rect x="40" y="34" width="250" height="22" rx="4" fill="#1f5c4d"/><text x="46" y="49" font-size="11" fill="#fff" font-weight="600">Top 25% · 4.8% CTR</text><rect x="40" y="76" width="320" height="22" rx="4" fill="#e4dfd5"/><rect x="40" y="76" width="175" height="22" rx="4" fill="#4a4843"/><text x="46" y="91" font-size="11" fill="#fff" font-weight="600">Median · 3.1% CTR</text><rect x="40" y="118" width="320" height="22" rx="4" fill="#e4dfd5"/><rect x="40" y="118" width="95" height="22" rx="4" fill="#b45309"/><text x="142" y="133" font-size="11" fill="#17171a" font-weight="600">Bottom 25% · 1.6%</text></svg>`
+      },
+      breakdown: {
+        title: 'Breakdown — Attribute Share Across Segments',
+        use: 'Show ordered segment contribution with exact share labels and consistent sort order.',
+        avoid: 'Pie charts with 7+ slices or unsorted bars that force mental arithmetic.',
+        svg: `<svg class="viz" viewBox="0 0 420 180" role="img" aria-label="Ordered breakdown bars"><text x="30" y="38" font-size="11" fill="#17171a">Mobile Feed (48%)</text><rect x="150" y="26" width="210" height="16" rx="4" fill="#1f5c4d"/><text x="30" y="78" font-size="11" fill="#17171a">Reels (31%)</text><rect x="150" y="66" width="136" height="16" rx="4" fill="#2e7d6b"/><text x="30" y="118" font-size="11" fill="#17171a">Stories (14%)</text><rect x="150" y="106" width="62" height="16" rx="4" fill="#6b9e92"/><text x="30" y="158" font-size="11" fill="#17171a">Desktop (7%)</text><rect x="150" y="146" width="31" height="16" rx="4" fill="#9fbdb5"/></svg>`
+      },
+      predictive: {
+        title: 'Predictive — Communicate Uncertainty via Widening Range',
+        use: 'Pair a widening 95% confidence band with a short calculation note (proposed Budget Forecaster pattern).',
+        avoid: 'Single-point ML projections presented as guaranteed future outcomes.',
+        svg: `<svg class="viz" viewBox="0 0 420 180" role="img" aria-label="Predictive chart with widening 95% CI cone"><polygon points="210,100 390,42 390,136" fill="#1f5c4d" fill-opacity="0.18"/><polyline fill="none" stroke="#17171a" stroke-width="2.5" points="30,135 120,118 210,100"/><polyline fill="none" stroke="#1f5c4d" stroke-width="2.5" stroke-dasharray="5 4" points="210,100 390,89"/><line x1="210" y1="22" x2="210" y2="155" stroke="#17171a" stroke-dasharray="3 3" stroke-opacity="0.5"/><text x="216" y="34" font-size="10" font-weight="700" fill="#17171a">TODAY → 95% CI Range</text></svg>`
+      },
+      axisbreak: {
+        title: 'Axis Break — Wavy Break + Mandatory Exact Bar Values',
+        use: 'Use a wavy break (never zig-zag) when one outlier dwarfs peers, and keep exact values visible on every bar.',
+        avoid: 'Zig-zag breaks or unlabeled truncated bars that distort visual comparison.',
+        svg: `<svg class="viz" viewBox="0 0 420 180" role="img" aria-label="Axis break chart with wavy break and exact bar values"><rect x="60" y="105" width="65" height="45" rx="4" fill="#4a4843"/><text x="92" y="98" text-anchor="middle" font-size="11" font-weight="700">1,240</text><rect x="170" y="92" width="65" height="58" rx="4" fill="#4a4843"/><text x="202" y="85" text-anchor="middle" font-size="11" font-weight="700">1,890</text><rect x="280" y="34" width="65" height="116" rx="4" fill="#1f5c4d"/><path d="M276,84 Q292,76 312,84 T349,84" fill="none" stroke="#faf8f4" stroke-width="6"/><path d="M276,84 Q292,76 312,84 T349,84" fill="none" stroke="#b45309" stroke-width="2"/><text x="312" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c4d">14,620</text><text x="312" y="168" text-anchor="middle" font-size="10" fill="#b45309">Wavy break (4k–14k)</text></svg>`
+      }
+    };
+
+    const BRANDS = {
+      applebees: { name: 'Applebee’s Neighborhood Grill', bg: '#fff8f6', border: '#e5b8b0', primary: '#b31b1b', radius: '8px', cta: 'Add 3-Step Combo ($14.99)', note: 'High-contrast red action token · 8px radius · running price total locked in semantic bar.' },
+      portos: { name: 'Porto’s Bakery & Cafe', bg: '#fdfaf3', border: '#dfd0b3', primary: '#7a4b1e', radius: '12px', cta: 'Continue to Peak Pickup', note: 'Warm bakery gold/espresso tokens · 12px radius · identical semantic checkout layout.' },
+      partner3: { name: 'Partner Brand C (Multi-Brand Slot)', bg: '#f4f8f7', border: '#b8d4cd', primary: '#1f5c4d', radius: '999px', cta: 'Review Order Summary', note: 'Swapped brand tokens only · zero component forks across native, web, and kiosk.' }
+    };
+
+    function renderPattern(key) {
+      document.querySelectorAll('[data-pat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pat === key));
+      const p = PATTERNS[key];
+      document.getElementById('pattern-stage').innerHTML = `
+        <div>${p.svg}</div>
+        <div>
+          <h3 style="margin:0 0 8px;font-size:1.1rem;">${p.title}</h3>
+          <p style="margin:0 0 10px;"><strong>When to use:</strong> ${p.use}</p>
+          <p style="margin:0;color:var(--pea-ink-2);"><strong>Anti-pattern rejected:</strong> ${p.avoid}</p>
+        </div>
+      `;
+    }
+
+    function renderBrand(key) {
+      document.querySelectorAll('[data-brand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.brand === key));
+      const b = BRANDS[key];
+      const el = document.getElementById('brand-stage');
+      el.style.background = b.bg;
+      el.style.borderColor = b.border;
+      el.style.setProperty('--b-primary', b.primary);
+      el.style.setProperty('--b-radius', b.radius);
+      el.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <strong style="font-size:1.05rem;">${b.name}</strong>
+            <div style="font-size:0.88rem;color:var(--pea-ink-2);margin-top:4px;">${b.note}</div>
+          </div>
+          <button class="brand-cta" type="button">${b.cta}</button>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('[data-pat]').forEach(b => b.addEventListener('click', () => renderPattern(b.dataset.pat)));
+    document.querySelectorAll('[data-brand]').forEach(b => b.addEventListener('click', () => renderBrand(b.dataset.brand)));
+    renderPattern('monitor');
+    renderBrand('applebees');
+  </script>
+</body>
+</html>

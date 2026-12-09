@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('All 26 required Claude Skills exist with valid YAML frontmatter', () => {
+test('All 34 required Claude Skills exist with valid YAML frontmatter', () => {
   const expectedSkills = [
     'portfolio-evidence-assistant', 'portfolio-full-audit', 'portfolio-evidence-validation',
     'portfolio-visual-design', 'portfolio-creative-direction', 'portfolio-motion-design',
@@ -15,7 +15,10 @@ test('All 26 required Claude Skills exist with valid YAML frontmatter', () => {
     'portfolio-accessibility', 'portfolio-performance', 'portfolio-google-l6-review',
     'portfolio-interview-readiness', 'portfolio-quality-assurance',
     'portfolio-vercel-deployment', 'portfolio-performance-monitoring', 'portfolio-cost-optimization',
-    'portfolio-preview-review', 'portfolio-production-qa', 'portfolio-ai-demo-builder'
+    'portfolio-preview-review', 'portfolio-production-qa', 'portfolio-ai-demo-builder',
+    'staff-level-story-builder', 'resume-results-methodology', 'metric-defense',
+    'strategic-decision-reconstruction', 'cross-team-influence', 'adoption-and-governance',
+    'google-l6-interview-defense', 'evidence-validation'
   ];
   for (const s of expectedSkills) {
     const p = path.join(ROOT, '.claude', 'skills', s, 'SKILL.md');
@@ -40,10 +43,15 @@ test('All 11 specialized Claude Subagents exist with valid frontmatter', () => {
   }
 });
 
-test('All 25 persistent knowledge documents and CLAUDE.md exist', () => {
+test('All 39 persistent knowledge documents, 14 stories, 140 Q&As, and CLAUDE.md exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'CLAUDE.md')));
   const docs = fs.readdirSync(path.join(ROOT, 'portfolio-evidence-assistant')).filter(f => f.endsWith('.md'));
-  assert.equal(docs.length, 25, `Expected 25 persistent docs, found ${docs.length}`);
+  assert.ok(docs.length >= 39, `Expected >= 39 persistent docs, found ${docs.length}`);
+  const stories = fs.readFileSync(path.join(ROOT, 'portfolio-evidence-assistant', 'STAFF_LEVEL_PROFESSIONAL_STORIES.md'), 'utf8');
+  assert.equal((stories.match(/^## Story \d{2} —/gm) || []).length, 14, 'Expected all 14 stories');
+  const qas = fs.readFileSync(path.join(ROOT, 'portfolio-evidence-assistant', 'GOOGLE_L6_FOLLOW_UP_QUESTIONS.md'), 'utf8');
+  assert.equal((qas.match(/^\d+\. \*\*Q:\*\*/gm) || []).length, 140, 'Expected 140 follow-up Q&As');
+  assert.ok(fs.existsSync(path.join(ROOT, 'reporting-standards', 'index.html')), 'Missing reporting-standards playground');
 });
 
 test('Static vercel.json and reduced-motion motion-tokens.css are valid and zero-cost', () => {
