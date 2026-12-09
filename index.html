@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bahar Tehranian — Staff UX Engineering &amp; AI Demonstrations</title>
+  <link rel="stylesheet" href="./motion-tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--pea-bg);
+      color: var(--pea-ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--pea-accent);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -0.025em; line-height: 1.12; margin: 12px 0 14px; }
+    .lead { max-width: 68ch; color: var(--pea-ink-2); font-size: 1.05rem; margin: 0 0 28px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem;
+      background: var(--pea-paper); border: 1px solid var(--pea-rule); color: var(--pea-ink-2);
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .card-link {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 24px 26px; text-decoration: none; color: inherit;
+    }
+    .card-link:focus-visible { outline: 2px solid var(--pea-accent); outline-offset: 2px; }
+    .card-title { font-size: 1.25rem; font-weight: 650; margin: 0; letter-spacing: -0.015em; }
+    .card-desc { margin: 0; color: var(--pea-ink-2); font-size: 0.95rem; }
+    .card-meta { margin-top: auto; padding-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--pea-accent); }
+    .note {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--pea-rule);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.875rem; color: var(--pea-ink-2);
+    }
+    .note a { color: var(--pea-accent); text-decoration: none; font-weight: 500; }
+    .note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="pea-reveal" style="--i:0">
+      <div class="eyebrow"><span class="pea-dot" aria-hidden="true"></span> Staff UX Engineering &amp; AI Governance</div>
+      <h1>Working prototypes, evaluation harnesses, and design-to-code systems.</h1>
+      <p class="lead">
+        Independent technical demonstrations and sanitized engineering workflows built by Bahar Tehranian.
+        Every interactive demo runs client-side with simulated data, automated unit tests, and reduced-motion-safe interactions.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Zero external API billing</span>
+        <span class="pill">WCAG 2.1 AA &amp; keyboard navigable</span>
+        <span class="pill">Static Vercel Pro ready</span>
+        <span class="pill">26 Claude Skills + 11 Agents</span>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Interactive engineering demonstrations">
+      <a class="pea-card pea-reveal card-link" style="--i:1" href="./finops-forecaster/index.html">
+        <span class="eyebrow">Independent Concept · FinOps &amp; Accessibility</span>
+        <h2 class="card-title">Cloud FinOps Forecaster</h2>
+        <p class="card-desc">Interactive SVG spend forecaster with 80%/95% confidence cones, keyboard scrubbing, ARIA live readouts, budget cap simulation, and Day 18 GPU anomaly dispute routing.</p>
+        <span class="card-meta">Launch FinOps Forecaster <span class="pea-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="pea-card pea-reveal card-link" style="--i:2" href="./chemia-ai-eval/dashboard/index.html">
+        <span class="eyebrow">Independent Harness · AI Trust &amp; Safety</span>
+        <h2 class="card-title">Chemia AI Governance Evaluator</h2>
+        <p class="card-desc">45 synthetic scientific test cases across 13 failure modes and 10 deterministic governance dimensions comparing baseline v1 against candidate v2 release gates.</p>
+        <span class="card-meta">Open Evaluation Dashboard <span class="pea-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="pea-card pea-reveal card-link" style="--i:3" href="./financial-models/index.html">
+        <span class="eyebrow">Transparent Sensitivity Modeler</span>
+        <h2 class="card-title">Staff UX Business Impact Modeler</h2>
+        <p class="card-desc">Interactive conservative, baseline, and optimistic sensitivity scenarios across Chemia, Meta, Tillster, Solar Turbines, and eSUB with explicit assumption ranges.</p>
+        <span class="card-meta">Explore Sensitivity Models <span class="pea-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="pea-card pea-reveal card-link" style="--i:4" href="https://github.com/baharproductdesign-beep/signal-design-system" target="_blank" rel="noopener">
+        <span class="eyebrow">Public React &amp; TypeScript System</span>
+        <h2 class="card-title">Signal Design System &amp; Prototype Kit</h2>
+        <p class="card-desc">AI-native React and TypeScript design system built for designers, engineers, and coding agents—deployed live on Vercel Pro alongside reusable prototype kits.</p>
+        <span class="card-meta">View on GitHub <span class="pea-arrow" aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <footer class="note">
+      <span>© 2026 Bahar Tehranian · Simulated portfolio demonstrations clearly separated from confidential employer telemetry.</span>
+      <span>
+        <a href="https://bahar.info" target="_blank" rel="noopener">bahar.info</a> ·
+        <a href="https://github.com/baharproductdesign-beep" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

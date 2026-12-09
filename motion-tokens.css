@@ -1,0 +1,84 @@
+/* Portfolio Evidence Assistant — Shared Motion Design Tokens ($0 native CSS) */
+:root {
+  --pea-bg: #f7f5f0;
+  --pea-paper: #ffffff;
+  --pea-ink: #17171a;
+  --pea-ink-2: #4a4843;
+  --pea-accent: #1f5c4d;
+  --pea-accent-soft: rgba(31, 92, 77, 0.08);
+  --pea-rule: #e4dfd5;
+  --pea-border-hover: #c2b29b;
+  --pea-radius: 14px;
+
+  --pea-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pea-t-fast: 220ms;
+  --pea-t-base: 340ms;
+  --pea-t-reveal: 520ms;
+  --pea-stagger: 70ms;
+  --pea-lift: -4px;
+}
+
+@keyframes peaRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes peaPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+@keyframes peaSwap {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pea-reveal {
+  animation: peaRise var(--pea-t-reveal) var(--pea-ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--pea-stagger));
+}
+
+.pea-card {
+  background: var(--pea-paper);
+  border: 1px solid var(--pea-rule);
+  border-radius: var(--pea-radius);
+  transition: transform var(--pea-t-fast) var(--pea-ease-out),
+              box-shadow var(--pea-t-fast) var(--pea-ease-out),
+              border-color var(--pea-t-fast) var(--pea-ease-out);
+}
+
+.pea-card:hover,
+.pea-card:focus-within {
+  transform: translateY(var(--pea-lift));
+  border-color: var(--pea-border-hover);
+  box-shadow: 0 14px 32px rgba(23, 23, 26, 0.09);
+}
+
+.pea-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pea-accent);
+  animation: peaPulse 2.4s ease-in-out infinite;
+}
+
+.pea-arrow {
+  display: inline-block;
+  transition: transform var(--pea-t-fast) var(--pea-ease-out);
+}
+
+.pea-card:hover .pea-arrow,
+a:hover .pea-arrow,
+a:focus-visible .pea-arrow {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
